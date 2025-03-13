@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Our Services</h1>
+        <nav >
+            <div class="font-size-controls">
+                <label for="font-size-selector">Font Size:</label>
+                <select id="font-size-selector" aria-label="Select font size">
+                    <option value="100">Default</option>
+                    <option value="110">110%</option>
+                    <option value="125">125%</option>
+                    <option value="150">150%</option>
+                    <option value="175">175%</option>
+                </select>
+            </div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="clinics.html">Our Clinics</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="testimonials.html">Testimonials</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Modal Form (Hidden by Default) -->
+<div id="modal-overlay" role="dialog" aria-hidden="true">
+    <div id="modal-content">
+        <button id="close-modal" aria-label="Close Modal">&times;</button>
+        <h2>Schedule Your Consultation</h2>
+        <form>
+            <label for="user-name">First Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="user-name" name="firstName" required autocomplete="given-name">
+
+            <label for="user-lastname">Last Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="user-lastname" name="lastName" required autocomplete="family-name">
+
+            <label for="user-phone">Phone Number (Optional)</label>
+            <input type="tel" id="user-phone" name="phone" autocomplete="tel">
+
+            <label for="user-email">Email <span aria-hidden="true">*</span></label>
+            <input type="email" id="user-email" name="email" required autocomplete="email">
+
+            <label for="clinic-select">Select Clinic Location</label>
+            <select id="clinic-select" name="clinic-location" required>
+                <option value="">-- Select a Location --</option>
+                <option value="Bogotá">Bogotá</option>
+                <option value="Ibagué">Ibagué</option>
+                <option value="Manizales">Manizales</option>
+                <option value="Barranquilla">Barranquilla</option>
+                <option value="Cali">Cali</option>
+                <option value="Medellín">Medellín</option>
+            </select>
+
+            <label for="appointment-date">Preferred Date</label>
+            <input type="date" id="appointment-date" name="appointment-date" required>
+
+            <label for="appointment-time">Preferred Time</label>
+            <input type="time" id="appointment-time" name="appointment-time" required>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+        <section class="services-container">
+           
+           <div class="service">
+    <h2>Orthodontics</h2>
+    <div class="info-icon">i</div>
+    <div class="tooltip">Orthodontics involves aligning and straightening teeth using braces.</div>
+    <img src="images/orthodontics.jpg" alt="Close-up of teeth with braces">
+    <p>From $750,000 to $3,500,000 COP</p>
+</div>
+
+<div class="service">
+    <h2>Teeth Whitening</h2>
+    <div class="info-icon">i</div>
+    <div class="tooltip">Teeth Whitening is about using safe and clinically tested chemical substances to make your teeth look wither. </div>
+    <img src="images/whitening.jpg" alt="Before and after image of teeth whitening">
+    <p>From $120,000 to $800,000 COP</p>
+</div>
+
+<div class="service">
+    <h2>Smile Design</h2>
+    <div class="info-icon">i</div>
+    <div class="tooltip">A Smile Design is a customized build-to-order teeth structure, which gives your smile the best possible look according your needs.</div>
+    <img src="images/smile_design.jpg" alt="Dentist testing veneer shade on patient">
+    <p>From $1,200,000 to $16,800,000 COP</p>
+</div>
+
+<div class="service">
+    <h2>General Dentistry </h2>
+    <div class="info-icon">i</div>
+    <div class="tooltip">If you don't really know what service may be the best for you, It's possible to arrange a personal consultation in our facilities to inspect and provide guidance on your case. Consultations have no cost. </div>
+    <img src="images/general_dentistry.jpg" alt="Dentist examining a smiling patient">
+    <p>Price: Discussed in consultation.</p>
+</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Accessible Dental Clinic - All rights reserved</p>
+    </footer>
+    
+    <script src="Interactivity.js"></script>
+
+    
+
+
+</body>
+</html>

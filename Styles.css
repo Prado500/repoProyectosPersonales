@@ -1,0 +1,323 @@
+/* General Styles */
+
+html {
+    font-size: 100%; /* Ensures changes are relative */
+}
+body {
+    font-size: 1rem;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background: #0077cc;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+}
+
+section {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    background: #222;
+    color: white;
+    padding: 1rem;
+    margin-top: 20px;
+}
+
+/* Services, Clinics, and Testimonials Styling */
+.services-container, .clinics-container, .testimonials-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.service, .clinic, .testimonial {
+    position: relative;
+    text-align: center;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.service img, .clinic img, .testimonial img, .image-placeholder {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    aspect-ratio: 16 / 9;
+    border-radius: 5px;
+    transition: transform 0.5s ease-in-out;
+}
+
+.service:hover img, .clinic:hover img, .testimonial:hover img, 
+.service img:hover, .clinic img:hover, .testimonial img:hover {
+    transform: scale(1.1);
+}
+
+.service img:not(:hover), .clinic img:not(:hover), .testimonial img:not(:hover) {
+    transform: scale(1);
+}
+
+.image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    border-radius: 5px;
+}
+
+/* Info icon and tooltip styling */
+.info-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 24px;
+    height: 24px;
+    background-color: #0077cc;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    z-index: 2;
+}
+
+.info-icon:hover {
+    background-color: #005fa3;
+}
+
+.tooltip {
+    position: absolute;
+    top: 10px;
+    right: 40px;
+    width: 220px;
+    background-color: white;
+    color: #333;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1;
+}
+
+.info-icon:hover + .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tooltip::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: -10px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent transparent white;
+}
+
+#modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Updated Modal Content Styling */
+#modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Modal Heading */
+#modal-content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+    color: #333;
+}
+
+/* Form Layout with Grid */
+#modal-content form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Labels Styling */
+#modal-content label {
+    font-weight: bold;
+    grid-column: span 2;
+    color: #333;
+}
+
+/* Inputs and Selects Styling */
+#modal-content input, #modal-content select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+/* Submit Button Styling */
+#modal-content button[type="submit"] {
+    background-color: #0077cc;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    grid-column: span 2;
+    transition: background-color 0.3s ease;
+}
+
+/* Submit Button Hover Effect */
+#modal-content button[type="submit"]:hover {
+    background-color: #005fa3;
+}
+
+/* Responsive Form Layout for Small Screens */
+@media (max-width: 600px) {
+    #modal-content form {
+        grid-template-columns: 1fr;
+    }
+
+    #modal-content button[type="submit"] {
+        grid-column: span 1;
+    }
+}
+
+#close-modal {
+    background: #ff0000; /* Changed to red */
+}
+
+.input-error-message {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+.about-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.custom-testimonial {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 50px; /* Extra bottom space added */
+}
+
+.custom-testimonial img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.custom-testimonial h3 {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.custom-testimonial p {
+    margin-top: 10px;
+}
+
+.font-size-controls {
+    margin-left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.font-size-controls label {
+    color: white;
+    font-weight: bold;
+}
+
+.font-size-controls select {
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
